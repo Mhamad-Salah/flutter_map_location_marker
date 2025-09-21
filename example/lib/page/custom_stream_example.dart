@@ -30,6 +30,7 @@ class _CustomStreamExampleState extends State<CustomStreamExample> {
           latitude: _currentLat,
           longitude: _currentLng,
           accuracy: 0,
+          speed: 0,
         ),
       );
     _headingStreamController = StreamController()
@@ -91,6 +92,7 @@ class _CustomStreamExampleState extends State<CustomStreamExample> {
                     latitude: _currentLat,
                     longitude: _currentLng,
                     accuracy: 0,
+                    speed: 0,
                   ),
                 );
                 if (details.x != 0 || details.y != 0) {

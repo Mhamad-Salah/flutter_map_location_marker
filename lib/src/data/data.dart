@@ -14,11 +14,15 @@ class LocationMarkerPosition {
   /// smaller value, the better accuracy.
   final double accuracy;
 
+  /// The estimated speed of this location, in meters per second.
+  final double speed;
+
   /// Create a LocationMarkerPosition.
   LocationMarkerPosition({
     required this.latitude,
     required this.longitude,
     required this.accuracy,
+    required this.speed,
   });
 
   /// Convert to LatLng object
@@ -28,7 +32,8 @@ class LocationMarkerPosition {
   String toString() => 'LocationMarkerPosition('
       'latitude: $latitude, '
       'longitude: $longitude, '
-      'accuracy: $accuracy)';
+      'accuracy: $accuracy, '
+      'speed: $speed)';
 }
 
 /// A angle with accuracy for marker rendering.
