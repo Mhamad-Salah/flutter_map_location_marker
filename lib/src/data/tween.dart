@@ -18,6 +18,7 @@ class LocationMarkerPositionTween extends Tween<LocationMarkerPosition> {
       latitude: _doubleLerp(begin.latitude, end.latitude, t),
       longitude: _doubleLerp(begin.longitude, end.longitude, t),
       accuracy: _doubleLerp(begin.accuracy, end.accuracy, t),
+      speed: _doubleLerp(begin.speed, end.speed, t),
     );
   }
 }
