@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_compass/flutter_compass.dart';
@@ -114,8 +115,21 @@ class LocationMarkerDataStreamFactory {
                   streamController.sink.add(position);
                 }
               } on Exception catch (_) {}
-              final subscription =
-                  Geolocator.getPositionStream().listen((position) {
+              final locationSettings = Platform.isAndroid
+                  ? AndroidSettings(
+                      accuracy: LocationAccuracy.bestForNavigation,
+                      timeLimit: const Duration(seconds: 1),
+                      intervalDuration: const Duration(seconds: 1),
+                    )
+                  : AppleSettings(
+                      accuracy: LocationAccuracy.bestForNavigation,
+                      activityType: ActivityType.automotiveNavigation,
+                      timeLimit: const Duration(seconds: 1),
+                    );
+
+              final subscription = Geolocator.getPositionStream(
+                locationSettings: locationSettings,
+              ).listen((position) {
                 streamController.sink.add(position);
               });
               cancelFunctions.add(subscription.cancel);
