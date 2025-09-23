@@ -20,6 +20,7 @@ class _NoStreamExampleState extends State<NoStreamExample> {
     longitude: 0,
     accuracy: 0,
     speed: 0,
+    heading: 0,
   );
   LocationMarkerHeading _currentHeading = LocationMarkerHeading(
     heading: 0,
@@ -68,6 +69,7 @@ class _NoStreamExampleState extends State<NoStreamExample> {
                         .clamp(-180, 180),
                     accuracy: 0,
                     speed: 0,
+                    heading: 0,
                   );
                   if (details.x != 0 || details.y != 0) {
                     _currentHeading = LocationMarkerHeading(

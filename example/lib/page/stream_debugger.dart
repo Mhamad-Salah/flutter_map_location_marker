@@ -17,6 +17,7 @@ class _StreamDebuggerState extends State<StreamDebugger> {
     longitude: 0,
     accuracy: 20000,
     speed: 0,
+    heading: 0,
   );
 
   @override
@@ -67,6 +68,7 @@ class _StreamDebuggerState extends State<StreamDebugger> {
                             longitude: _locationMarkerPosition.longitude,
                             accuracy: random.nextDouble() * 80000 + 20000,
                             speed: random.nextDouble() * 100000 + 20000,
+                            heading: 0,
                           );
                         });
                       });
@@ -92,6 +94,7 @@ class _StreamDebuggerState extends State<StreamDebugger> {
                             longitude: _locationMarkerPosition.longitude,
                             accuracy: random.nextDouble() * 80000 + 20000,
                             speed: random.nextDouble() * 100000 + 20000,
+                            heading: 0,
                           );
                         });
                       });

@@ -17,12 +17,17 @@ class LocationMarkerPosition {
   /// The estimated speed of this location, in meters per second.
   final double speed;
 
+  // ignore: lines_longer_than_80_chars
+  /// The estimated heading of this location, in radius. The range should be 0 (inclusive) to 2 * pi (inclusive).
+  final double heading;
+
   /// Create a LocationMarkerPosition.
   LocationMarkerPosition({
     required this.latitude,
     required this.longitude,
     required this.accuracy,
     required this.speed,
+    required this.heading,
   });
 
   /// Convert to LatLng object
@@ -33,7 +38,8 @@ class LocationMarkerPosition {
       'latitude: $latitude, '
       'longitude: $longitude, '
       'accuracy: $accuracy, '
-      'speed: $speed)';
+      'speed: $speed, '
+      'heading: $heading)';
 }
 
 /// A angle with accuracy for marker rendering.

@@ -16,6 +16,7 @@ class _AnimationDebuggerState extends State<AnimationDebugger> {
     longitude: 0,
     accuracy: 20000,
     speed: 0,
+    heading: 0,
   );
   LocationMarkerHeading _locationMarkerHeading = LocationMarkerHeading(
     heading: 0,
@@ -62,6 +63,7 @@ class _AnimationDebuggerState extends State<AnimationDebugger> {
                           longitude: random.nextDouble() - 0.5,
                           accuracy: random.nextDouble() * 80000 + 20000,
                           speed: random.nextDouble() * 100000 + 20000,
+                          heading: random.nextDouble() * pi * 2,
                         );
                       });
                     },

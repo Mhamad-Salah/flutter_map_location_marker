@@ -33,6 +33,7 @@ class LocationMarkerDataStreamFactory {
                 longitude: position.longitude,
                 accuracy: position.accuracy,
                 speed: position.speed,
+                heading: position.heading,
               )
             : null,
       );
